@@ -1,0 +1,302 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(135deg,#16002e,#79004d,#270044);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.container {
+  padding: 70px 15px;
+}
+
+h1 {
+  font-size: clamp(35px,8vw,65px);
+  color: pink;
+  text-shadow: 0 0 20px hotpink;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  to {
+    text-shadow: 0 0 50px #ff1493;
+  }
+}
+
+.gift {
+  font-size: 120px;
+  margin: 40px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-20px) rotate(8deg);
+  }
+}
+
+button {
+  background: #ff1493;
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 20px pink;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  margin: 30px auto;
+  padding: 30px 15px;
+  max-width: 650px;
+  background: #ffffff18;
+  border: 1px solid #ffffff55;
+  border-radius: 20px;
+}
+
+.cake {
+  font-size: 100px;
+  animation: dance 2s infinite;
+}
+
+@keyframes dance {
+  50% {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+.letter {
+  display: none;
+  background: #fff0f5;
+  color: #a00055;
+  padding: 25px;
+  margin-top: 20px;
+  border-radius: 15px;
+  animation: appear 1s;
+}
+
+.letter.show {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.floating {
+  position: fixed;
+  top: -40px;
+  animation: fall linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  padding: 30px;
+  color: pink;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="intro">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<h2 style="margin-top:30px">
+Someone Special ❤️
+</h2>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<p>A beautiful surprise is waiting for you!</p>
+
+<br>
+
+<button onclick="openGift()">
+OPEN YOUR GIFT 💖
+</button>
+
+</div>
+
+<div id="main" class="hidden">
+
+<div class="container">
+
+<h1>Happy Birthday! ❤️</h1>
+
+<h2>My Dear Special Person</h2>
+
+<div class="cake">🎂</div>
+
+<h2>Make A Wish ✨</h2>
+
+<p>
+May your life be filled with happiness,
+love and beautiful memories.
+</p>
+
+<br>
+
+<button onclick="celebrate()">
+🎆 Celebrate 🎆
+</button>
+
+<div class="card">
+
+<h2>💌 A Special Message</h2>
+
+<br>
+
+<button onclick="showLetter()">
+Open My Letter ❤️
+</button>
+
+<div class="letter" id="letter">
+
+<h2>Dear Special One 💖</h2>
+
+<p>
+You are one of the most beautiful
+parts of my life.
+
+Your smile makes every moment special.
+
+May all your dreams come true.
+
+May your life always be filled
+with happiness and love.
+
+</p>
+
+<h2>Happy Birthday! 🎂</h2>
+
+<p>Lots of love ❤️</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🌹 Forever Special 🌹</h2>
+
+<h1>Love You! ❤️</h1>
+
+<p>Keep smiling forever!</p>
+
+</div>
+
+</div>
+</div>
+
+<footer>
+Made With ❤️ Just For You
+</footer>
+
+<script>
+
+function openGift() {
+  document.getElementById("intro").classList.add("hidden");
+
+  document.getElementById("main").classList.remove("hidden");
+
+  celebrate();
+}
+
+function showLetter() {
+  document.getElementById("letter").classList.toggle("show");
+}
+
+function celebrate() {
+
+  let emojis = ["💖","🌹","🎉","✨","🎊","❤️"];
+
+  for(let i=0;i<100;i++) {
+
+    let item = document.createElement("div");
+
+    item.className = "floating";
+
+    item.innerHTML =
+      emojis[Math.floor(Math.random()*emojis.length)];
+
+    item.style.left = Math.random()*100+"vw";
+
+    item.style.fontSize =
+      (20+Math.random()*30)+"px";
+
+    item.style.animationDuration =
+      (3+Math.random()*5)+"s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(),8000);
+
+  }
+
+}
+
+setInterval(() => {
+
+  let heart = document.createElement("div");
+
+  heart.className = "floating";
+
+  heart.innerHTML = "💗";
+
+  heart.style.left = Math.random()*100+"vw";
+
+  heart.style.animationDuration = "6s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(),6000);
+
+},500);
+
+</script>
+
+</body>
+</html>
+```
